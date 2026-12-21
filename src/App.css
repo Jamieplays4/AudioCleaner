@@ -263,6 +263,7 @@ gap: 18px;
 
 padding:
 22px;
+
 }
 
 .play-button {
@@ -673,4 +674,138 @@ padding:
   20px 0 0;
 
 }
+}
+
+/* --------------------------------
+LOOP BUTTON
+-------------------------------- */
+
+.loop-button {
+  width: 46px;
+  height: 46px;
+
+  flex-shrink: 0;
+
+  border: 1px solid rgba(89, 114, 157, 0.5);
+
+  border-radius: 50%;
+
+  background: #111623;
+
+  color: #59729d;
+
+  font-size: 23px;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.loop-button:hover {
+  background: #151c2c;
+  border-color: #3a75d8;
+}
+
+.loop-button.active {
+  color: #3a75d8;
+
+  border-color: #3a75d8;
+
+  background: rgba(58, 117, 216, 0.12);
+
+  box-shadow: 0 0 12px rgba(58, 117, 216, 0.15);
+}
+
+/* --------------------------------
+IMPROVED READABILITY
+-------------------------------- */
+
+.audio-header {
+  font-size: 11px;
+}
+
+.eyebrow {
+  font-size: 11px;
+}
+
+.instructions {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.editor-label {
+  font-size: 11px;
+}
+
+.time {
+  font-size: 11px;
+}
+
+.control-header {
+  font-size: 12px;
+}
+
+.range-labels {
+  font-size: 10px;
+}
+
+.signal-header {
+  font-size: 11px;
+}
+
+.status {
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.audio-footer {
+  font-size: 10px;
+}
+
+/* Better mobile readability */
+
+@media (max-width: 700px) {
+
+  .audio-header {
+    font-size: 10px;
+  }
+
+  .instructions {
+    font-size: 14px;
+  }
+
+  .editor-label {
+    font-size: 10px;
+  }
+
+  .control-header {
+    font-size: 12px;
+  }
+
+  .time {
+    font-size: 10px;
+  }
+
+  .range-labels {
+    font-size: 9px;
+  }
+
+  .signal-header {
+    font-size: 10px;
+  }
+
+  .status {
+    font-size: 9px;
+  }
+
+  .audio-footer {
+    font-size: 9px;
+  }
+
+  .loop-button,
+  .play-button {
+    width: 42px;
+    height: 42px;
+  }
+
 }

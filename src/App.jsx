@@ -38,6 +38,7 @@ function App() {
   const [duration, setDuration] = useState(17)
   const [audioReady, setAudioReady] = useState(false)
   const [audioError, setAudioError] = useState(false)
+  const [isLooping, setIsLooping] = useState(false)
 
   // Puzzle target settings.
   const quality = Math.max(
@@ -233,6 +234,14 @@ function App() {
     }
   }
 
+  // Enable or disable audio looping.
+    useEffect(() => {
+      const audio = audioRef.current
+      if (!audio) return
+
+      audio.loop = isLooping
+    }, [isLooping])
+
     const handleEnded = () => {
     setIsPlaying(false)
 
@@ -360,36 +369,47 @@ function App() {
         </div>
 
         <div className="player">
-          <button
-            className="play-button"
-            onClick={togglePlayback}
-            aria-label={isPlaying ? 'Pause recording' : 'Play recording'}
-          >
-            {isPlaying ? 'Ⅱ' : '▶'}
-          </button>
 
-          <div className="timeline">
-            <input
-              type="range"
-              min="0"
-              max={duration || 17}
-              step="0.1"
-              value={Math.min(currentTime, duration || 17)}
-              onChange={seekAudio}
-              aria-label="Seek recording"
-              style={{
-                width: '100%',
-                accentColor: '#3a75d8',
-                cursor: 'pointer',
-              }}
-            />
+      <button
+        className="play-button"
+        onClick={togglePlayback}
+        aria-label={isPlaying ? 'Pause recording' : 'Play recording'}
+      >
+        {isPlaying ? 'Ⅱ' : '▶'}
+      </button>
 
-            <div className="time">
-              <span>{formatTime(currentTime)}</span>
-              <span>{formatTime(duration)}</span>
-            </div>
-          </div>
+      <div className="timeline">
+        <input
+          type="range"
+          min="0"
+          max={duration || 17}
+          step="0.1"
+          value={Math.min(currentTime, duration || 17)}
+          onChange={seekAudio}
+          aria-label="Seek recording"
+          style={{
+            width: '100%',
+            accentColor: '#3a75d8',
+            cursor: 'pointer',
+          }}
+        />
+
+        <div className="time">
+          <span>{formatTime(currentTime)}</span>
+          <span>{formatTime(duration)}</span>
         </div>
+      </div>
+
+  <button
+    className={`loop-button ${isLooping ? 'active' : ''}`}
+    onClick={() => setIsLooping(!isLooping)}
+    aria-label={isLooping ? 'Disable loop' : 'Enable loop'}
+    aria-pressed={isLooping}
+  >
+    ↻
+  </button>
+
+</div>
 
         <div className="controls">
           <div className="control">
