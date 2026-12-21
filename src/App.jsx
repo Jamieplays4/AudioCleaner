@@ -234,6 +234,26 @@ function App() {
     }
   }
 
+    audio.addEventListener('timeupdate', updateTime)
+    audio.addEventListener('loadedmetadata', updateDuration)
+    audio.addEventListener('durationchange', updateDuration)
+    audio.addEventListener('canplay', handleCanPlay)
+    audio.addEventListener('error', handleError)
+    audio.addEventListener('ended', handleEnded)
+
+    if (audio.readyState >= 2) handleCanPlay()
+    if (Number.isFinite(audio.duration)) updateDuration()
+
+    return () => {
+      audio.removeEventListener('timeupdate', updateTime)
+      audio.removeEventListener('loadedmetadata', updateDuration)
+      audio.removeEventListener('durationchange', updateDuration)
+      audio.removeEventListener('canplay', handleCanPlay)
+      audio.removeEventListener('error', handleError)
+      audio.removeEventListener('ended', handleEnded)
+    }
+  }, [])
+
   // Enable or disable audio looping.
     useEffect(() => {
       const audio = audioRef.current
@@ -256,26 +276,6 @@ function App() {
       )
     }
   }
-
-    audio.addEventListener('timeupdate', updateTime)
-    audio.addEventListener('loadedmetadata', updateDuration)
-    audio.addEventListener('durationchange', updateDuration)
-    audio.addEventListener('canplay', handleCanPlay)
-    audio.addEventListener('error', handleError)
-    audio.addEventListener('ended', handleEnded)
-
-    if (audio.readyState >= 2) handleCanPlay()
-    if (Number.isFinite(audio.duration)) updateDuration()
-
-    return () => {
-      audio.removeEventListener('timeupdate', updateTime)
-      audio.removeEventListener('loadedmetadata', updateDuration)
-      audio.removeEventListener('durationchange', updateDuration)
-      audio.removeEventListener('canplay', handleCanPlay)
-      audio.removeEventListener('error', handleError)
-      audio.removeEventListener('ended', handleEnded)
-    }
-  }, [])
 
   async function togglePlayback() {
     const audio = audioRef.current
